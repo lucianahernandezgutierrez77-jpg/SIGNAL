@@ -1,0 +1,78 @@
+:root {
+--background: linear-gradient(
+    100deg,
+    #45e3ff,
+    #b338d5,
+    #ffd700
+    );
+--cyan: #45E3FF;
+--purple: #B338D5;
+--pink: #FF458C;
+--background: linear-gradient(
+    100deg,
+    #45e3ff,
+    #b338d5
+    );
+--surface: #292344;
+--text: #F5F1FF;
+--gradient: linear-gradient(
+    100deg,
+    var(--cyan),
+    var(--purple)
+ );
+ --golden: #FFD700;
+ --dark-blue: #00008B;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    background: var(--background);
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+main {
+
+}
+
+#start-btn {
+    font-weight: bold;
+    border-radius: 12px;
+    padding: 12px;
+    color: var(--text);
+    background: var(--purple);
+    font-size: 40px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    border: 2px solid var(--cyan);
+    animation: move 4s infinite alternate;
+}
+
+@keyframes move {
+
+}
+
+#start-btn:hover {
+    transform: scale(1.05);
+}
+
+h1 {
+    font-weight: bold;
+    font-size: 125px;
+    font-family: 'Times New Roman', Times, serif;
+    color: var(--golden);
+    margin-top: 65px;
+    margin-bottom: 4px;
+    -webkit-text-stroke: 2px var(--dark-blue);
+}
+
+p {
+    font-size: 30px;
+    margin-bottom: 60px;
+    color: var(--text);
+}
+
+#game-page {
+    
+}
