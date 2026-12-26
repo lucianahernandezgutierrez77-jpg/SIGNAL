@@ -20,6 +20,7 @@
  --light-blue: #1cb5e3;
  --dark-blue: #00008B;
  --glow: #7ddefc;
+ --white: #f2f2f2;
 }
 
 
@@ -29,10 +30,6 @@ body {
     background: var(--background);
     font-family: Arial, sans-serif;
     text-align: center;
-}
-
-main {
-
 }
 
 #start-btn {
@@ -89,7 +86,7 @@ p {
     font-family: 'Times New Roman', Times, serif;
 }
 
-#begin-btn {
+.begin-btn {
     font-size: 40px;
     font-weight: bold;
     border-radius: 7px;
@@ -100,7 +97,7 @@ p {
     border: 2px solid var(--dark-blue);
 }
 
-#begin-btn:hover {
+.begin-btn:hover {
     box-shadow: 0 0 15px var(--dark-blue);
     text-shadow: 0 0 5px var(--golden);
     transform: translatey(-15px);
@@ -116,10 +113,29 @@ p {
 }
 
 .game-container {
-    width: 100%;
     max-width: 900px;
-    margin: 0;
+    width: 100%;
+    margin: 0 auto;
 }
+
+.game-header {
+    align-items: center;
+    margin-bottom: 40px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.riddle-container {
+    text-align: center;
+    border-radius: 15px;
+    padding: 30px;
+    background-color: var(--white);
+}
+
+.riddle-container h2 {
+    margin-bottom: 15px;
+}
+
 
 .hidden {
     display: none !important;

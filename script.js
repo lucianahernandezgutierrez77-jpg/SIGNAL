@@ -4,7 +4,7 @@ const gamePage = document.getElementById("game-page");
 const homePage = document.getElementById("home-page");
 const getReadyPage = document.getElementById("get-ready-page");
 const resultsPage = document.getElementById("results-page");
-const beginButton = document.getElementById("begin-btn");
+const beginButton = document.querySelector(".begin-btn");
 
 
 // this function will start the game when the start button is clicked
