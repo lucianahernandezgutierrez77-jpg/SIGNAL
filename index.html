@@ -8,11 +8,32 @@
     </head>
 
     <body>
-        <main>
+        <main id="home-page">
             <h1>SIGNAL</h1>
-            <p>Your hands create the music.</p>
+            <p>Not every answer needs words. Can you solve the mystery?</p>
             <button id="start-btn">START GAME</button>
         </main>
+
+        <main id="get-ready-page" class="hidden">
+            <h1>GET READY</h1>
+            <p>Get ready to play the game!</p>
+            <p>A display with instructions will appear shortly.</p>
+            <button id="begin-btn" class="hidden">Let's play!!</button>
+        </main>
+
+        <main id="game-page" class="hidden">
+            <div class="game-container">
+            <h1>Game logo</h1>
+            <p>Game content goes here.</p>
+            <div class="game-progress"></div>
+           </div>
+        </main>
+
+        <main id="results-page" class="hidden">
+            <h1>Results Page</h1>
+            <p>Results content goes here.</p>
+        </main>
+
         <script src="script.js"></script>
     </body>
 </html>
