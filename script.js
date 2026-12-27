@@ -6,6 +6,23 @@ const getReadyPage = document.getElementById("get-ready-page");
 const resultsPage = document.getElementById("results-page");
 const beginButton = document.getElementById("begin-btn");
 
+const riddles = [
+    {
+        question: "I have keys but no locks. What am I?",
+        answer: "KEYBOARD",
+    },
+
+    {
+        question: "I have hands but cannot clap. What am I?",
+        answer: "CLOCK",
+    },
+
+    {
+        question: "I get wetter the more I dry. What am I?",
+        answer: "TOWEL"
+    }
+];
+
 
 // this function will start the game when the start button is clicked
 function showPreparation() {
@@ -21,9 +38,19 @@ function showPreparation() {
 function startGame() {
     getReadyPage.classList.add("hidden");
     gamePage.classList.remove("hidden");
+    showRiddle();
 }
 
+let currentRiddle = 0;
+
+function showRiddle() {
+    document.querySelector("#riddle-question").textContent = 
+    riddles[currentRiddle].question;
+}
+
+
  async function startCamera() {
+    
     const camera = document.querySelector("#camera-preview");
 
     const stream = await navigator.mediaDevices.getUserMedia({
@@ -31,11 +58,14 @@ function startGame() {
     });
 
     camera.srcObject = stream;
+
+    cameraButton.classList.add("hidden");
  }
 
 const cameraButton = document.querySelector("#camera-btn");
 
 cameraButton.addEventListener("click", startCamera);
+
 
 function showResults() {
     gamePage.classList.add("hidden");

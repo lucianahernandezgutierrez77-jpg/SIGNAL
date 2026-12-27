@@ -25,24 +25,34 @@
             <div class="game-container">
             <div class="game-header">
                 <span>SIGNAL</span>
+                <span>Level 1</span>
                 <span>Riddle 01</span>
             </div>
 
             <div class="riddle-container">
                 <h2>Solve the riddle</h2>
-                <p>I have keys but not locks. I have space but no room
-                    What am I? </p>
+                <p id="riddle-question"></p>
             </div>
 
             <div class="camera-container">
                 <h2>Show your answer</h2>
 
-                <div class="camera-box">
-                    <p>Camera preview</p>
-                    <video id="camera-preview" autoplay playsinline></video>
-                </div>`
+                <div class="answer-display">
+                    <h3>Answer so far</h3>
+                    <div id="letters"></div>
+                </div>
 
-                <button id="camera-btn">Start camera</button>
+                <div class="camera-box">
+                    <button id="camera-btn">Start camera</button>
+                    <video id="camera-preview" autoplay playsinline></video>
+                
+
+                <div class="camera-feedback">
+                    <h3>Feedback</h3>
+                    <p>Show your answer to get started!</p>
+                </div>
+            </div>
+
             </div>
         </div>
         </main>
