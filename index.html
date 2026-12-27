@@ -18,7 +18,7 @@
             <h1>GET READY</h1>
             <p>Get ready to play the game!</p>
             <p>A display with instructions will appear shortly.</p>
-            <button class="begin-btn" class="hidden">Let's play!!</button>
+            <button id="begin-btn" class="hidden">Let's play!!</button>
         </main>
 
         <main id="game-page" class="hidden">
@@ -39,9 +39,10 @@
 
                 <div class="camera-box">
                     <p>Camera preview</p>
-                </div>
+                    <video id="camera-preview" autoplay playsinline></video>
+                </div>`
 
-                <button class="begin-btn">Start camera</button>
+                <button id="camera-btn">Start camera</button>
             </div>
         </div>
         </main>

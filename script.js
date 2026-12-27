@@ -4,7 +4,7 @@ const gamePage = document.getElementById("game-page");
 const homePage = document.getElementById("home-page");
 const getReadyPage = document.getElementById("get-ready-page");
 const resultsPage = document.getElementById("results-page");
-const beginButton = document.querySelector(".begin-btn");
+const beginButton = document.getElementById("begin-btn");
 
 
 // this function will start the game when the start button is clicked
@@ -22,6 +22,20 @@ function startGame() {
     getReadyPage.classList.add("hidden");
     gamePage.classList.remove("hidden");
 }
+
+ async function startCamera() {
+    const camera = document.querySelector("#camera-preview");
+
+    const stream = await navigator.mediaDevices.getUserMedia({
+        video: true
+    });
+
+    camera.srcObject = stream;
+ }
+
+const cameraButton = document.querySelector("#camera-btn");
+
+cameraButton.addEventListener("click", startCamera);
 
 function showResults() {
     gamePage.classList.add("hidden");
