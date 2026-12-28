@@ -150,6 +150,15 @@ p {
     font-family:Arial;
 }
 
+#next-riddle {
+    padding: 10px;
+    background-color: var(--golden);
+    cursor: pointer;
+    color: var(--purple);
+    border: none;
+    border-radius: 5px;
+}
+
 .answer-display {
     margin-bottom: 20px;
 }

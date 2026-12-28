@@ -7,20 +7,28 @@ const resultsPage = document.getElementById("results-page");
 const beginButton = document.getElementById("begin-btn");
 
 const riddles = [
-    {
-        question: "I have keys but no locks. What am I?",
-        answer: "KEYBOARD",
-    },
+    [ // Level 1
+        {
+            question: "I have keys but no locks. What am I?",
+            answer: "KEYBOARD",
+        }
+    ]
 
-    {
-        question: "I have hands but cannot clap. What am I?",
-        answer: "CLOCK",
-    },
+    [ // Level 2 
+        {
+            question: "I have hands but cannot clap. What am I?",
+            answer: "CLOCK",
+        }
 
-    {
-        question: "I get wetter the more I dry. What am I?",
-        answer: "TOWEL"
-    }
+    ],
+
+    [ // Level 3
+        {
+            question: "I get wetter the more I dry. What am I?",
+            answer: "TOWEL"
+        }
+    ]
+
 ];
 
 
@@ -42,11 +50,27 @@ function startGame() {
 }
 
 let currentRiddle = 0;
+let currentLevel = 0;
 
 function showRiddle() {
+    document.querySelector("#level").textContent =
+    currentLevel + 1;
+
     document.querySelector("#riddle-question").textContent = 
-    riddles[currentRiddle].question;
+    levels[currentLevel][currentRiddle].question;
 }
+
+function nextRiddle() {
+    currentRiddle++;
+
+    if (currentRiddle < riddles.length) {
+        showRiddle();
+    } else {
+        document.querySelector("#riddle-question").textContent = "Level completed :)"
+    }
+}
+
+document.querySelector("#next-riddle").addEventListener("click", nextRiddle);
 
 
  async function startCamera() {
