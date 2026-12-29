@@ -5,6 +5,7 @@ const homePage = document.getElementById("home-page");
 const getReadyPage = document.getElementById("get-ready-page");
 const resultsPage = document.getElementById("results-page");
 const beginButton = document.getElementById("begin-btn");
+const answerInput = document.querySelector("#answer-input");
 
 const riddles = [
     [ // Level 1
@@ -12,7 +13,7 @@ const riddles = [
             question: "I have keys but no locks. What am I?",
             answer: "KEYBOARD",
         }
-    ]
+    ],
 
     [ // Level 2 
         {
@@ -27,7 +28,7 @@ const riddles = [
             question: "I get wetter the more I dry. What am I?",
             answer: "TOWEL"
         }
-    ]
+    ],
 
 ];
 
@@ -53,21 +54,29 @@ let currentRiddle = 0;
 let currentLevel = 0;
 
 function showRiddle() {
-    document.querySelector("#level").textContent =
-    currentLevel + 1;
+    document.querySelector("#level").textContent  = "Level " +
+    (currentLevel + 1);
 
-    document.querySelector("#riddle-question").textContent = 
-    levels[currentLevel][currentRiddle].question;
+    document.querySelector("#riddle-question").textContent =
+    riddles[currentLevel][currentRiddle].question;
 }
 
 function nextRiddle() {
     currentRiddle++;
 
-    if (currentRiddle < riddles.length) {
+    if (currentRiddle < riddles[currentLevel].length) {
         showRiddle();
     } else {
-        document.querySelector("#riddle-question").textContent = "Level completed :)"
+        currentLevel++;
+        currentRiddle = 0;
+
+        if (currentLevel < riddles.length) {
+            showRiddle();
+        } else {
+        document.querySelector("#riddle-question").textContent = " completed :)"
     }
+}
+
 }
 
 document.querySelector("#next-riddle").addEventListener("click", nextRiddle);
@@ -90,6 +99,33 @@ const cameraButton = document.querySelector("#camera-btn");
 
 cameraButton.addEventListener("click", startCamera);
 
+function checkAnswer() {
+    const answer = answerInput.value.toUpperCase().trim();
+    const correctAnswer = riddles[currentLevel][currentRiddle].answer;
+
+    if (answer === correctAnswer) {
+        answerInput.value = "";
+        displayAnswer();
+        nextRiddle();
+    }
+}
+
+function displayAnswer() {
+    const letters = document.querySelector("#letters");
+
+    letters.innerHTML = "";
+
+    const answer = answerInput.value.toUpperCase();
+
+    for (let letter of answer) {
+        const box = document.createElement("span");
+        box.textContent = letter;
+        letters.appendChild(box);
+    }
+
+    }
+
+ document.querySelector("#answer-input").addEventListener("input", displayAnswer);
 
 function showResults() {
     gamePage.classList.add("hidden");

@@ -168,6 +168,23 @@ p {
     margin-top: 35px
 }
 
+#letters {
+    margin-top: 12px;
+    display: flex;
+    gap: 8px;
+}
+
+#letters span {
+    font-weight: bold;
+    text-align: center;
+    padding: 10px 14px;
+    border-radius: 8px;
+    min-width: 18px;
+    background-color: var(--light-purple);
+    color: var(--text);
+    margin-bottom: 10px
+}
+
 .camera-box {
     border-radius: 15px;
     justify-content: center;
