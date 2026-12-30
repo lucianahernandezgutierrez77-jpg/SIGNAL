@@ -8,14 +8,14 @@ const beginButton = document.getElementById("begin-btn");
 const answerInput = document.querySelector("#answer-input");
 
 const riddles = [
-    [ // Level 1
+    [ // level 1
         {
             question: "I have keys but no locks. What am I?",
             answer: "KEYBOARD",
         }
     ],
 
-    [ // Level 2 
+    [ // level 2 
         {
             question: "I have hands but cannot clap. What am I?",
             answer: "CLOCK",
@@ -23,10 +23,16 @@ const riddles = [
 
     ],
 
-    [ // Level 3
+    [ // level 3
         {
             question: "I get wetter the more I dry. What am I?",
             answer: "TOWEL"
+        }
+    ],
+
+    [
+        {
+
         }
     ],
 
@@ -100,24 +106,37 @@ const cameraButton = document.querySelector("#camera-btn");
 cameraButton.addEventListener("click", startCamera);
 
 function checkAnswer() {
-    const answer = answerInput.value.toUpperCase().trim();
+    const answer = answerInput.value.toUpperCase();
     const correctAnswer = riddles[currentLevel][currentRiddle].answer;
 
-    if (answer === correctAnswer) {
+    let correctLetters = "";
+
+    for (let i = 0; i < answer.length; i++) {
+        if (answer[i] === correctAnswer[i]) {
+            correctLetters += answer[i];
+        } else {
+         break;
+        }
+    }
+
+    answerInput.value = correctLetters;
+    displayAnswer();
+
+    if (correctLetters === correctAnswer) {
         answerInput.value = "";
         displayAnswer();
         nextRiddle();
     }
 }
 
+answerInput.addEventListener("input", checkAnswer);
+
 function displayAnswer() {
     const letters = document.querySelector("#letters");
 
     letters.innerHTML = "";
 
-    const answer = answerInput.value.toUpperCase();
-
-    for (let letter of answer) {
+    for (let letter of answerInput.value) {
         const box = document.createElement("span");
         box.textContent = letter;
         letters.appendChild(box);
@@ -125,7 +144,7 @@ function displayAnswer() {
 
     }
 
- document.querySelector("#answer-input").addEventListener("input", displayAnswer);
+
 
 function showResults() {
     gamePage.classList.add("hidden");
@@ -138,3 +157,25 @@ beginButton.addEventListener("click", startGame);
 // mini roadmap
 // adding an entering animation to the home page
 
+
+// introduction js
+
+const scenes = document.querySelectorAll(".story-scene");
+const observer = new IntersectionObserver(function(entries){
+
+     entries.forEach(function(entry) {
+
+        if (entry.isIntersecting) {
+            const content = entry.target.querySelector(".scene-content");
+
+            content.classList.add("show");
+        }
+
+    });
+},{
+    threshold: 0.5
+});
+
+scenes.forEach(function(scene){
+    observer.observe(scene);
+});
