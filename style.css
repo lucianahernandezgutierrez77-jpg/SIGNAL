@@ -105,52 +105,6 @@ p {
     transform: scale(1.2);
 }
 
-.story-scene {
-    align-items: center;
-    justify-content: center;
-    padding: 40px;
-    box-sizing: border-box;
-    min-height: 100vh;
-    display: flex;
-    background-size: cover;
-    background-repeat: no-repeat ;
-    background-position: center;
-}
-
-.scene-content {
-    text-align: center;
-    opacity: 0;
-    transform: translateY(100px);
-    transition: all 1s ease;
-    max-width: 800px
-}
-
-.scene-content.show {
-    transform: translateY(0);
-    opacity: 1;
-}
-
-.scene-content h1 {
-    transition-delay: 0.8s;
-    font-size: 66px;
-    -webkit-text-stroke: 0.5px var(--dark-blue);
-}
-
-.scene-one {
-    background-image: url("")
-}
-
-.scene-two {
-    background-image: url("")
-}
-
-.scene-three {
-    background-image: url("")
-}
-
-.scene-four {
-    background-image: url("")
-}
 
 #game-page {
     align-items: center;

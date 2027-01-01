@@ -16,45 +16,24 @@
 
         <main id="get-ready-page" class="hidden">
 
-            <section class="story-scene scene-one">
-                <div class="scene-content">
-                    <p>UNKOWN TRANSMISSION</p>
-                    <h1>SOMETHING IS OUT THERE.</h1>
-                    <P>A signal has reached your terminal.</P>
-                    <span>SCROLL TO CONTINUE</span>
-                </div>
-            </section>
+            <section id="camera-setup">
+                <video id="camera-preview" autoplay playsinline></video>
 
-            <section class="story-scene scene-two">
-                <div class="scene-content">
-                    <p>CONNECTION ESTABLISHED</p>
-                    <h1>YOUR CAMERA IS THE BRIDGE</h1>
-                    <p>Prepare to communicate through your hands.</p>
-                </div>
+                <button id="camera-btn">
+                    ACTIVATE CAMERA
+                </button>
             </section>
-
-            <section class="story-scene scene-three">
-                <div class="scene-content">
-                    <p>TRANSMISSION PROTOCOL</p>
-                    <h1>WORDS ARE NOT THE ONLY WAY.</h1>
-                    <p>Your hands will reveal the answers</p>
-                </div>
-            </section>
-            <section class="story-scene scene-five">
-                <div class="scene-content">
-                    <p>ALL SYSTEMS READY</p>
-                    <h1>THE SIGNAL IS YOURS</h1>
-                    <button id="begin-btn" class="hidden">Let's play!!</button>
-                </div>
-            </section>
+            <button id="begin-btn" class="hidden">Let's play!!</button> 
         </main>
 
         <main id="game-page" class="hidden">
+
             <div class="game-container">
-            <div class="game-header">
-                <span>SIGNAL</span>
-                <span id="level"></p>
-            </div>
+
+                <div class="game-header">
+                    <span>SIGNAL</span>
+                    <span id="level"></span>
+                </div>
 
             <div class="riddle-container">
                 <h2>Solve the riddle</h2>
@@ -91,6 +70,6 @@
             <p>Results content goes here.</p>
         </main>
 
-        <script src="script.js"></script>
+        <script type="module" src="script.js"></script>
     </body>
 </html>

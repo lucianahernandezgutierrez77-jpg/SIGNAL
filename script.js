@@ -7,6 +7,8 @@ const resultsPage = document.getElementById("results-page");
 const beginButton = document.getElementById("begin-btn");
 const answerInput = document.querySelector("#answer-input");
 
+import { startHandTracking } from "./handTracking.js";
+
 const riddles = [
     [ // level 1
         {
@@ -88,6 +90,7 @@ function nextRiddle() {
 document.querySelector("#next-riddle").addEventListener("click", nextRiddle);
 
 
+// starting camera
  async function startCamera() {
     
     const camera = document.querySelector("#camera-preview");
@@ -101,9 +104,19 @@ document.querySelector("#next-riddle").addEventListener("click", nextRiddle);
     cameraButton.classList.add("hidden");
  }
 
+
 const cameraButton = document.querySelector("#camera-btn");
 
-cameraButton.addEventListener("click", startCamera);
+cameraButton.addEventListener("click", async () => {
+    
+    await startCamera();
+
+    const camera = document.querySelector("#camera-preview");
+
+    const handLandmarker = await startHandTracking(camera);
+});
+
+
 
 function checkAnswer() {
     const answer = answerInput.value.toUpperCase();
@@ -159,23 +172,3 @@ beginButton.addEventListener("click", startGame);
 
 
 // introduction js
-
-const scenes = document.querySelectorAll(".story-scene");
-const observer = new IntersectionObserver(function(entries){
-
-     entries.forEach(function(entry) {
-
-        if (entry.isIntersecting) {
-            const content = entry.target.querySelector(".scene-content");
-
-            content.classList.add("show");
-        }
-
-    });
-},{
-    threshold: 0.5
-});
-
-scenes.forEach(function(scene){
-    observer.observe(scene);
-});
